@@ -1,0 +1,38 @@
+═══════════════════════════════════════════════════════════════
+🎮 MORPION MULTIJOUEUR - URL À PARTAGER
+═══════════════════════════════════════════════════════════════
+
+✅ VOTRE JEU EST ACCESSIBLE SUR INTERNET !
+
+📱 ENVOYEZ CETTE URL À VOTRE AMI :
+
+    https://howard-businesses-expense-shorter.trycloudflare.com
+
+✨ AUCUN MOT DE PASSE REQUIS ! ✨
+
+═══════════════════════════════════════════════════════════════
+
+📌 COMMENT JOUER :
+
+1. VOUS : Allez sur http://localhost:5174
+2. VOUS : Cliquez "Créer une partie"
+3. VOUS : Partagez le code de 6 caractères avec votre ami
+4. AMI : Ouvre https://howard-businesses-expense-shorter.trycloudflare.com
+5. AMI : Clique "Rejoindre une partie" et entre le code
+6. JOUEZ ! 🎯
+
+═══════════════════════════════════════════════════════════════
+
+⚠️ IMPORTANT :
+- Votre ordinateur doit rester ALLUMÉ
+- Ne fermez pas les terminaux
+- Connexion internet stable nécessaire
+
+═══════════════════════════════════════════════════════════════
+
+🌐 URLs Techniques :
+- Backend : https://humanitarian-presidential-spot-greatest.trycloudflare.com
+- Frontend : https://howard-businesses-expense-shorter.trycloudflare.com
+- Local : http://localhost:5174
+
+═══════════════════════════════════════════════════════════════

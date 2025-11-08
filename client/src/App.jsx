@@ -6,6 +6,18 @@ import WaitingRoom from './components/WaitingRoom';
 
 // Automatically detect server URL
 const getServerUrl = () => {
+  const hostname = window.location.hostname;
+
+  // If using Cloudflare Tunnel
+  if (hostname.includes('trycloudflare.com')) {
+    return 'https://highlights-determination-offered-purchased.trycloudflare.com';
+  }
+
+  // If using localhost on different port
+  if (hostname === 'localhost' || hostname === '127.0.0.1') {
+    return 'http://localhost:3000';
+  }
+
   // Production: use environment variable
   if (import.meta.env.PROD && import.meta.env.VITE_SERVER_URL) {
     return import.meta.env.VITE_SERVER_URL;

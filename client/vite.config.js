@@ -7,5 +7,10 @@ export default defineConfig({
   server: {
     host: '0.0.0.0', // Expose on network
     port: 5173,
+    allowedHosts: [
+      '.trycloudflare.com',
+      '.loca.lt',
+      'localhost'
+    ]
   }
 })

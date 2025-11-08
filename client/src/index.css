@@ -2,20 +2,227 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  @apply bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen;
+/* ===== ANIMATIONS CYBERPUNK ===== */
+
+@keyframes neon-glow {
+  0%, 100% {
+    box-shadow: 0 0 5px #00FFFF, 0 0 10px #00FFFF, 0 0 15px #00FFFF;
+  }
+  50% {
+    box-shadow: 0 0 10px #00FFFF, 0 0 20px #00FFFF, 0 0 30px #00FFFF, 0 0 40px #00FFFF;
+  }
 }
 
+@keyframes neon-pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes flash-placement {
+  0% {
+    box-shadow: 0 0 0px rgba(0, 255, 255, 0);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(0, 255, 255, 0.8), 0 0 60px rgba(0, 255, 255, 0.5);
+  }
+  100% {
+    box-shadow: 0 0 0px rgba(0, 255, 255, 0);
+  }
+}
+
+@keyframes winning-line-glow {
+  0%, 100% {
+    background: linear-gradient(90deg, #00FFFF, #8A2BE2);
+    box-shadow: 0 0 15px #00FFFF, 0 0 30px #8A2BE2;
+  }
+  50% {
+    background: linear-gradient(90deg, #8A2BE2, #00FFFF);
+    box-shadow: 0 0 30px #8A2BE2, 0 0 45px #00FFFF;
+  }
+}
+
+@keyframes glitch {
+  0% {
+    text-shadow: 2px 0 #FF00FF, -2px 0 #00FFFF;
+  }
+  25% {
+    text-shadow: -2px 0 #FF00FF, 2px 0 #00FFFF;
+  }
+  50% {
+    text-shadow: 2px 2px #FF00FF, -2px -2px #00FFFF;
+  }
+  75% {
+    text-shadow: -2px 2px #FF00FF, 2px -2px #00FFFF;
+  }
+  100% {
+    text-shadow: 2px 0 #FF00FF, -2px 0 #00FFFF;
+  }
+}
+
+@keyframes slide-up-fade {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes halo-expand {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.5);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+/* ===== BODY & BASE STYLES ===== */
+
+body {
+  margin: 0;
+  font-family: 'Montserrat', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #0D0E1C;
+  min-height: 100vh;
+  color: #E0E0E0;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Orbitron', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ===== GLASSMORPHISM CYBERPUNK ===== */
+
+.glass-cyber {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  border-radius: 12px;
+}
+
+/* ===== GRID STYLES ===== */
+
+.grid-line {
+  border-color: #00FFFF;
+  box-shadow: 0 0 5px rgba(0, 255, 255, 0.3);
+}
+
+/* ===== CELL STYLES ===== */
+
 .cell-hover {
-  @apply hover:bg-gray-100 transition-colors duration-200;
+  transition: all 0.3s ease;
+}
+
+.cell-hover:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+}
+
+.cell-flash {
+  animation: flash-placement 0.6s ease-out;
 }
 
 .winning-cell {
-  @apply bg-green-200 animate-pulse;
+  animation: winning-line-glow 1.5s ease-in-out infinite;
+}
+
+/* ===== SYMBOL STYLES ===== */
+
+.symbol-x {
+  color: #FF00FF;
+  text-shadow: 0 0 10px #FF00FF, 0 0 20px #FF00FF;
+  animation: neon-pulse 2s ease-in-out infinite;
+}
+
+.symbol-o {
+  color: #FFD700;
+  text-shadow: 0 0 10px #FFD700, 0 0 20px #FFD700;
+  animation: neon-pulse 2s ease-in-out infinite 0.5s;
+}
+
+/* ===== BUTTON STYLES ===== */
+
+.btn-cyber {
+  background: rgba(0, 255, 255, 0.1);
+  border: 2px solid #00FFFF;
+  color: #E0E0E0;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-radius: 12px;
+  padding: 12px 24px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.btn-cyber:hover {
+  background: rgba(0, 255, 255, 0.2);
+  box-shadow: 0 0 8px rgba(0, 255, 255, 0.5), 0 0 15px rgba(0, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.btn-cyber-magenta {
+  border-color: #FF00FF;
+}
+
+.btn-cyber-magenta:hover {
+  background: rgba(255, 0, 255, 0.2);
+  box-shadow: 0 0 8px rgba(255, 0, 255, 0.5), 0 0 15px rgba(255, 0, 255, 0.3);
+}
+
+.btn-cyber-gold {
+  border-color: #FFD700;
+}
+
+.btn-cyber-gold:hover {
+  background: rgba(255, 215, 0, 0.2);
+  box-shadow: 0 0 8px rgba(255, 215, 0, 0.5), 0 0 15px rgba(255, 215, 0, 0.3);
+}
+
+/* ===== VICTORY GLITCH EFFECT ===== */
+
+.glitch-text {
+  animation: glitch 0.5s ease-in-out infinite;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  font-size: 3rem;
+  color: #00FFFF;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+}
+
+/* ===== FADE ANIMATIONS ===== */
+
+.fade-slide-up {
+  animation: slide-up-fade 0.5s ease-out forwards;
+}
+
+/* ===== HALO EFFECT ===== */
+
+.halo {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  background: radial-gradient(circle, rgba(0, 255, 255, 0.3) 0%, transparent 70%);
+  animation: halo-expand 0.8s ease-out forwards;
+  pointer-events: none;
 }

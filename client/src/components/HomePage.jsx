@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { motion } from 'framer-motion';
 
 function HomePage({ onCreateGame, onJoinGame, error }) {
   const [gameCode, setGameCode] = useState('');
@@ -12,72 +13,144 @@ function HomePage({ onCreateGame, onJoinGame, error }) {
   };
 
   return (
-    <div className="bg-white rounded-2xl shadow-2xl p-8 md:p-12 max-w-md w-full">
-      <div className="text-center mb-8">
-        <h1 className="text-5xl font-bold text-gray-800 mb-2">Morpion</h1>
-        <p className="text-gray-600">Jouez en temps réel avec un ami</p>
-      </div>
-
-      {error && (
-        <div className="mb-6 p-4 bg-red-100 border border-red-400 text-red-700 rounded-lg">
-          {error}
+    <motion.div
+      initial={{ scale: 0.9, opacity: 0 }}
+      animate={{ scale: 1, opacity: 1 }}
+      transition={{ duration: 0.5 }}
+      className="glass-cyber p-8 md:p-12 max-w-md w-full relative overflow-hidden"
+    >
+      {/* Neon grid background effect */}
+      <div className="absolute inset-0 opacity-10 pointer-events-none">
+        <div className="grid grid-cols-8 h-full">
+          {[...Array(64)].map((_, i) => (
+            <div key={i} className="border border-cyan-400"></div>
+          ))}
         </div>
-      )}
+      </div>
 
-      <div className="space-y-4">
-        <button
-          onClick={onCreateGame}
-          className="w-full bg-blue-500 hover:bg-blue-600 text-white font-semibold py-4 px-6 rounded-lg transition-colors duration-200 shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
+      <div className="relative z-10 text-center">
+        <motion.div
+          initial={{ y: -30, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ delay: 0.2, duration: 0.6 }}
         >
-          Créer une partie
-        </button>
+          <h1 className="text-5xl md:text-6xl font-bold mb-2" style={{
+            color: '#00FFFF',
+            textShadow: '0 0 10px #00FFFF, 0 0 20px #00FFFF, 0 0 30px #00FFFF'
+          }}>
+            MORPION
+          </h1>
+          <motion.div
+            animate={{ opacity: [0.5, 1, 0.5] }}
+            transition={{ duration: 2, repeat: Infinity }}
+            className="h-1 w-32 mx-auto mb-6"
+            style={{
+              background: 'linear-gradient(90deg, #00FFFF, #8A2BE2)',
+              boxShadow: '0 0 10px #00FFFF'
+            }}
+          />
+          <p className="text-lg mb-8" style={{ color: '#E0E0E0' }}>
+            CYBERPUNK EDITION
+          </p>
+        </motion.div>
 
-        {!showJoinInput ? (
-          <button
-            onClick={() => setShowJoinInput(true)}
-            className="w-full bg-green-500 hover:bg-green-600 text-white font-semibold py-4 px-6 rounded-lg transition-colors duration-200 shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
+        {error && (
+          <motion.div
+            initial={{ x: -50, opacity: 0 }}
+            animate={{ x: 0, opacity: 1 }}
+            className="mb-6 p-4 rounded-lg border-2"
+            style={{
+              background: 'rgba(255, 0, 255, 0.1)',
+              borderColor: '#FF00FF',
+              color: '#E0E0E0',
+              boxShadow: '0 0 10px rgba(255, 0, 255, 0.3)'
+            }}
           >
-            Rejoindre une partie
-          </button>
-        ) : (
-          <form onSubmit={handleJoinGame} className="space-y-3">
-            <input
-              type="text"
-              value={gameCode}
-              onChange={(e) => setGameCode(e.target.value.toUpperCase())}
-              placeholder="Entrez le code (6 caractères)"
-              maxLength={6}
-              className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-green-500 focus:outline-none text-center text-xl font-mono tracking-widest uppercase"
-              autoFocus
-            />
-            <div className="flex gap-2">
-              <button
-                type="submit"
-                disabled={gameCode.length !== 6}
-                className="flex-1 bg-green-500 hover:bg-green-600 disabled:bg-gray-300 disabled:cursor-not-allowed text-white font-semibold py-3 px-6 rounded-lg transition-colors duration-200"
-              >
-                Rejoindre
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setShowJoinInput(false);
-                  setGameCode('');
-                }}
-                className="flex-1 bg-gray-300 hover:bg-gray-400 text-gray-700 font-semibold py-3 px-6 rounded-lg transition-colors duration-200"
-              >
-                Annuler
-              </button>
-            </div>
-          </form>
+            <span className="font-semibold">⚠ {error}</span>
+          </motion.div>
         )}
-      </div>
 
-      <div className="mt-8 text-center text-sm text-gray-500">
-        <p>Créez une partie et partagez le code avec un ami,</p>
-        <p>ou rejoignez une partie existante !</p>
+        <div className="space-y-4 mb-8">
+          <motion.button
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            onClick={onCreateGame}
+            className="btn-cyber w-full text-lg py-4"
+          >
+            ▸ CRÉER UNE PARTIE
+          </motion.button>
+
+          {!showJoinInput ? (
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={() => setShowJoinInput(true)}
+              className="btn-cyber btn-cyber-magenta w-full text-lg py-4"
+            >
+              ▸ REJOINDRE
+            </motion.button>
+          ) : (
+            <motion.form
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              transition={{ duration: 0.3 }}
+              onSubmit={handleJoinGame}
+              className="space-y-3"
+            >
+              <input
+                type="text"
+                value={gameCode}
+                onChange={(e) => setGameCode(e.target.value.toUpperCase())}
+                placeholder="CODE"
+                maxLength={6}
+                className="w-full px-6 py-4 rounded-lg text-center text-2xl font-bold tracking-[0.3em] uppercase outline-none transition-all"
+                style={{
+                  background: 'rgba(0, 255, 255, 0.05)',
+                  border: '2px solid #00FFFF',
+                  color: '#00FFFF',
+                  fontFamily: 'Orbitron, sans-serif'
+                }}
+                autoFocus
+              />
+              <div className="flex gap-3">
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  type="submit"
+                  disabled={gameCode.length !== 6}
+                  className="btn-cyber btn-cyber-gold flex-1 disabled:opacity-30 disabled:cursor-not-allowed"
+                >
+                  ✓ OK
+                </motion.button>
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  type="button"
+                  onClick={() => {
+                    setShowJoinInput(false);
+                    setGameCode('');
+                  }}
+                  className="btn-cyber flex-1"
+                >
+                  ✗ ANNULER
+                </motion.button>
+              </div>
+            </motion.form>
+          )}
+        </div>
+
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.6 }}
+          className="text-sm opacity-70"
+          style={{ color: '#E0E0E0' }}
+        >
+          <p>MULTIJOUEUR EN TEMPS RÉEL</p>
+          <p className="mt-1">CRÉEZ OU REJOIGNEZ UNE PARTIE</p>
+        </motion.div>
       </div>
-    </div>
+    </motion.div>
   );
 }
 

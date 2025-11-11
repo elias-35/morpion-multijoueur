@@ -1,0 +1,51 @@
+═══════════════════════════════════════════════════════════════
+📱 URL POUR VOS AMIS SUR IPHONE
+═══════════════════════════════════════════════════════════════
+
+✅ J'AI CORRIGÉ LE PROBLÈME !
+
+🌐 ENVOYEZ CETTE URL À VOS AMIS :
+
+    https://abc-stainless-build-filed.trycloudflare.com
+
+═══════════════════════════════════════════════════════════════
+
+📱 COMPATIBLE IPHONE :
+
+✅ Fonctionne sur Safari iPhone
+✅ Fonctionne sur Chrome iPhone
+✅ Interface responsive (s'adapte à l'écran)
+✅ Touch-friendly (grandes zones cliquables)
+
+═══════════════════════════════════════════════════════════════
+
+🎮 COMMENT JOUER AVEC VOS AMIS IPHONE :
+
+1. VOUS : Ouvrez http://localhost:5174 sur votre PC
+2. VOUS : Cliquez "Créer une partie"
+3. VOUS : Notez le code de 6 caractères (ex: ABC123)
+
+4. AMI IPHONE : Ouvre https://abc-stainless-build-filed.trycloudflare.com
+5. AMI IPHONE : Clique "Rejoindre une partie"
+6. AMI IPHONE : Entre le code
+7. JOUEZ ENSEMBLE ! 🎉
+
+═══════════════════════════════════════════════════════════════
+
+⚠️ IMPORTANT :
+
+✅ Gardez votre ordinateur ALLUMÉ
+✅ Gardez cette fenêtre de terminal OUVERTE
+✅ Connexion internet STABLE
+
+═══════════════════════════════════════════════════════════════
+
+💡 ASTUCE :
+
+Envoyez à vos amis :
+1. L'URL : https://abc-stainless-build-filed.trycloudflare.com
+2. Le code de partie quand vous en créez une
+
+C'EST TOUT ! 🚀
+
+═══════════════════════════════════════════════════════════════

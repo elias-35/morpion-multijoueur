@@ -1,0 +1,13 @@
+{
+  "query": "mutation serviceCreate($input: ServiceCreateInput!) { serviceCreate(input: $input) { id name } }",
+  "variables": {
+    "input": {
+      "projectId": "53d174f0-f88c-40dc-afdd-aee0b9af2e3b",
+      "name": "backend",
+      "source": {
+        "repo": "elias-35/morpion-multijoueur",
+        "rootDirectory": "server"
+      }
+    }
+  }
+}

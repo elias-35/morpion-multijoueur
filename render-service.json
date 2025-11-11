@@ -1,0 +1,13 @@
+{
+  "type": "web_service",
+  "name": "morpion-backend",
+  "runtime": "node",
+  "repo": "https://github.com/elias-35/morpion-multijoueur",
+  "branch": "master",
+  "rootDir": "server",
+  "buildCommand": "npm install",
+  "startCommand": "npm start",
+  "plan": "free",
+  "region": "frankfurt",
+  "autoDeploy": true
+}
